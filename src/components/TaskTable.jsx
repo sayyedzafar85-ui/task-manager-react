@@ -99,7 +99,7 @@ export default function TaskTable({
       title: 'Task',
       dataIndex: 'title',
       render: (title, task) => (
-        <div style={{ minWidth: 220 }}>
+        <div>
           <Text strong>{title}</Text>
           {task.description && (
             <Text type="secondary" ellipsis={{ tooltip: task.description }} style={{ display: 'block', fontSize: 13 }}>
@@ -163,6 +163,9 @@ export default function TaskTable({
     },
   ].filter(Boolean);
 
+  // the task column takes whatever is left, but never less than 220px
+  const scrollWidth = columns.reduce((sum, column) => sum + (column.width ?? 0), 0) + 220;
+
   return (
     <Table
       rowKey="id"
@@ -170,7 +173,9 @@ export default function TaskTable({
       dataSource={tasks}
       loading={loading}
       pagination={pagination}
-      scroll={{ x: 900 }}
+      // fixed layout so long descriptions get cut with "..." instead of pushing the actions column out
+      tableLayout="fixed"
+      scroll={{ x: scrollWidth }}
       locale={{ emptyText: 'No tasks found' }}
     />
   );

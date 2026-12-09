@@ -131,11 +131,28 @@ body {
 
 @media (max-width: 640px) {
   .app-header-inner {
-    gap: 12px;
+    gap: 8px;
+  }
+
+  /* keep the nav on one line on phones, scroll instead of wrapping */
+  .app-header .ant-menu-horizontal {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .app-header .ant-menu-horizontal > .ant-menu-item {
+    padding-inline: 8px;
+  }
+
+  .app-header .ant-menu-horizontal > .ant-menu-item::after {
+    inset-inline: 8px;
   }
 
   .brand-name,
-  .user-menu-details {
+  .user-menu-details,
+  .user-menu-trigger .anticon-down {
     display: none;
   }
 }
